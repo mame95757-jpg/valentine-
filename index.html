@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Khaled ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background: radial-gradient(circle,#ffb3d9,#ffcce6);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    font-family: Arial, sans-serif;
+    overflow:hidden;
+    text-align:center;
+}
+
+/* خلفية قلوب */
+.hearts span{
+    position:absolute;
+    color:rgba(255,255,255,0.5);
+    font-size:20px;
+    animation: float 8s linear infinite;
+}
+@keyframes float{
+    0%{transform:translateY(100vh) scale(1); opacity:0;}
+    20%{opacity:1;}
+    100%{transform:translateY(-10vh) scale(1.8); opacity:0;}
+}
+
+/* اسم خالد */
+#name{
+    font-size:64px; /* اكبر */
+    font-weight:bold;
+    color:#ff2f6f;
+    animation: pulse 1.5s infinite;
+}
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.15);}
+    100%{transform:scale(1);}
+}
+
+/* النص */
+#question{
+    font-size:60px; /* اكبر */
+    color:#6a0044;
+    margin:20px 30px;
+    line-height:1.4;
+}
+
+/* ستيكر */
+#sticker{
+    width:440px; /* اكبر */
+    margin:40px;
+}
+
+/* أزرار */
+.buttons{
+    position:relative;
+    width:100%;
+    height:200px;
+}
+button{
+    border:none;
+    padding:16px 40px;
+    border-radius:30px;
+    font-size:22px;
+    cursor:pointer;
+}
+#yes{background:#ff4d6d;color:white;}
+#no{
+    background:white;
+    color:#ff4d6d;
+    position:absolute;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div id="name">KHALED ❤️</div>
+<div id="question">بدك تكون الفالنتاين تبعي؟🙈 </div>
+<img id="sticker" src="https://media.giphy.com/media/l4FGuhL4U2WyjdkaY/giphy.gif">
+
+<div class="buttons">
+    <button id="yes">Yes 😍</button>
+    <button id="no">No 😈</button>
+</div>
+
+<script>
+/* قلوب */
+const hearts = document.getElementById("hearts");
+setInterval(()=>{
+    const h=document.createElement("span");
+    h.innerHTML="💋";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=Math.random()*20+10+"px";
+    hearts.appendChild(h);
+    setTimeout(()=>h.remove(),8000);
+},300);
+
+const noBtn=document.getElementById("no");
+const q=document.getElementById("question");
+const sticker=document.getElementById("sticker");
+const yesBtn=document.getElementById("yes");
+
+const lines=[
+ "عنجد؟ 😳 فكّر منيح!",
+ "لااا 😭 قلبي!",
+ "خلص رح أزعل 🥺",
+ "ترى ما بمزح 💔",
+ "آخر فرصة 😈",
+ "خلص! بطّلت أتحمّل 😂"
+];
+
+/* ستيكرز أنعم وأحلى */
+const stickers=[
+ "https://giphy.com/gifs/1hqb8LwPS2xCNCpWH8",
+
+"https://giphy.com/stickers/helloangelgirl-moshi-angel-01-cat-3Rk02v79wCPw6Z9Ama",
+
+ "https://giphy.com/gifs/memes-kittens-cute-cat-angry-face-OHRF8LZis06OiPDJby",
+
+ "https://giphy.com/gifs/iQiyiOfficial-anime-spy-x-family-q1R1ZiUskINVOn6bz3",
+
+ "https://giphy.com/gifs/jelly-dfi-jly-CD7CSh7OmZ2Rv6ozKd",
+
+ "https://gipy.com/gifs/crying-puppy-eyes-cute-Tga4sDdqQGONpPeNsS"];
+
+let count=0;
+
+noBtn.addEventListener("mouseover",()=>{
+    if(count>=6){
+        noBtn.style.display="none";
+        return;
+    }
+
+    const x=Math.random()*(window.innerWidth-140);
+    const y=Math.random()*(window.innerHeight-140);
+    noBtn.style.left=x+"px";
+    noBtn.style.top=y+"px";
+
+    q.textContent=lines[count];
+    sticker.src=stickers[count];
+    count++;
+});
+
+yesBtn.addEventListener("click",()=>{
+    q.textContent="دودي🥰 إنتا الفالنتاين تبعي!";
+    sticker.src="https://giphy.com/gifs/cat-hug-cutie-qFmdpUKAFZ6rMobzzu";
+    yesBtn.style.display="none";
+    noBtn.style.display="none";
+});
+</script>
+
+</body>
+</html>
